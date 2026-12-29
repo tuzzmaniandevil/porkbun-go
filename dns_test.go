@@ -2,6 +2,7 @@ package porkbun
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
@@ -10,6 +11,31 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
+
+func TestDNS_EditPriorityJSON(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		prio *int64
+		want string
+	}{
+		{"unchanged", nil, ""},
+		{"zero", Ptr(int64(0)), "0"},
+		{"nonzero", Ptr(int64(10)), "10"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			for name, record := range map[string]any{
+				"EditRecord":     EditRecord{Type: MX, Prio: tc.prio},
+				"EditTypeRecord": EditTypeRecord{Prio: tc.prio},
+			} {
+				data, err := json.Marshal(record)
+				require.NoError(t, err)
+				var fields map[string]json.RawMessage
+				require.NoError(t, json.Unmarshal(data, &fields))
+				assert.Equal(t, tc.want, string(fields["prio"]), name)
+			}
+		})
+	}
+}
 
 func TestDnsService_DnsPath(t *testing.T) {
 	assert.Equal(t, "/dns/retrieve", apiPath("dns", "retrieve"))
