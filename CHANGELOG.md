@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Breaking change
+
+`EditRecord.Prio` and `EditTypeRecord.Prio` now take `*int64` so edits can
+set MX and SRV priority to zero. Replace `Prio: 10` with
+`Prio: porkbun.Ptr(int64(10))`. To set priority to zero, use
+`Prio: porkbun.Ptr(int64(0))`. To keep the current priority, omit the
+field or pass `nil`. The create field `DNSRecord.Prio` is unchanged.
+
 ## v1.1.0 - 2026-07-30
 
 Covers the whole of the [Porkbun API v3.9 specification](https://porkbun.com/api/json/v3/spec):

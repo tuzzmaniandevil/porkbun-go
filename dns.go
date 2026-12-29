@@ -115,7 +115,7 @@ type EditRecord struct {
 	Type    DNSRecordType `json:"type"`            // DNS record type
 	Content string        `json:"content"`         // DNS record content
 	TTL     int64         `json:"ttl,omitempty"`   // Time to live in seconds, zero for the account minimum
-	Prio    int64         `json:"prio,omitempty"`  // Priority for MX and SRV records, zero otherwise
+	Prio    *int64        `json:"prio,omitempty"`  // MX or SRV priority. Pass nil to leave unchanged or Ptr(int64(0)) to set zero.
 	Notes   *string       `json:"notes,omitempty"` // Notes. Pass an empty string to clear them, or nil to leave unchanged
 }
 
@@ -123,7 +123,7 @@ type EditRecord struct {
 type EditTypeRecord struct {
 	Content string  `json:"content"`         // DNS record content
 	TTL     int64   `json:"ttl,omitempty"`   // Time to live in seconds, zero for the account minimum
-	Prio    int64   `json:"prio,omitempty"`  // Priority for MX and SRV records, zero otherwise
+	Prio    *int64  `json:"prio,omitempty"`  // MX or SRV priority. Pass nil to leave unchanged or Ptr(int64(0)) to set zero.
 	Notes   *string `json:"notes,omitempty"` // Notes. Pass an empty string to clear them, or nil to leave unchanged
 }
 
